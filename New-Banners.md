@@ -19,3 +19,6 @@
         * create a sprite for the banner selector; see [91003.combo](https://github.com/ae-encounter-sim/ae-encounter-sim.github.io/blob/master/images/banners/91003.combo.png) for an example, but it'll just be the `.normal` version on top and the `.highlighted` version below
 * CSS
     * Add new `a.banner-select.NEWBANNER` using the same format as the others; `NEWBANNER` should be whatever short name you decide to use in encounter-banners.json
+* HTML
+    * Update version on CSS and `encounter-banners.json` to trigger updates for cached files
+        * Ex: `css/encounter-sim.css?v=wX32u9pSLz` changed to `css/encounter-sim.css?v=Vt70FaP4Ov`
