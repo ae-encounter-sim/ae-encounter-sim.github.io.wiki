@@ -1,10 +1,12 @@
 ## What you'll need
 
-* Link to official rates
-* Image for banner art
-    * Found in game files at: `files/contents/1/files/i18n/en/files/ui/lottery/bg`
-* Image for banner selector
-    * Found in game files at: `files/contents/1/files/i18n/en/ui/lottery/lottery_top_cell`
+* Link to official rates page
+    * open the game, Menu > Dreams, then put your phone in airplane mode; click on 'More details here' and you should get an error popup with the link for that particular banner
+* Images from game files
+    * Base path on a rooted emulator: `Root/data/data/games.wfs.anothereden`
+    * Banner art path: `/files/contents/2/files/i18n/en/files/ui/lottery/bg`
+    * Banner selector images path: `/files/contents/2/files/i18n/en/ui/lottery/lottery_top_cell`
+        * Note: Devs seem to occasionally move these to a different parent folder; if you don't find images at the above path(s), try `files/contents/3/...`, `files/contents/4/...`, etc.
 
 ## Changes to make
 
