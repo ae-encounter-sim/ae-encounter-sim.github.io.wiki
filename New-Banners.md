@@ -8,19 +8,23 @@
     * Banner selector images path: `/files/contents/2/files/i18n/en/ui/lottery/lottery_top_cell`
         * Note: Devs seem to occasionally move these to a different parent folder; if you don't find images at the above path(s), try `files/contents/3/...`, `files/contents/4/...`, etc.
 
-## Changes to make
+## Workflow
 
-* Python scraper
-    * Update `getbanner.py` with new banner details and run script to create new file in the [banners](https://github.com/ae-encounter-sim/ae-encounter-sim.github.io/tree/master/banners) folder
-        * Variable values to update in `main` (i.e. `url`, `banner_name`, `rate_up`) can all be found on the official rates page
-* JSON files
-    * Add banner details to `encounter-banners.json`; `banner_short_name` is used in CSS, `banner_file` is name of the rates file in banners folder, `banner_image` is banner art (not to be confused with banner selector image)
-* Images
-    * Besides the raw image files mentioned above, you'll need: 
-        * a cropped version of the banner art to remove some of the fade to black/white on each side; make sure to shrink on [tinypng](https://tinypng.com/) as it's still very large after cropping
-        * create a sprite for the banner selector; see [91003.combo](https://github.com/ae-encounter-sim/ae-encounter-sim.github.io/blob/master/images/banners/91003.combo.png) for an example, but it'll just be the `.normal` version on top and the `.highlighted` version below
-* CSS
-    * Add new `a.banner-select.NEWBANNER` using the same format as the others; `NEWBANNER` should be whatever short name you decide to use in encounter-banners.json
-* HTML
-    * Update version on CSS and `encounter-banners.json` to trigger updates for cached files
-        * Ex: `css/encounter-sim.css?v=wX32u9pSLz` changed to `css/encounter-sim.css?v=Vt70FaP4Ov`
+* Add new encounters to list
+    * Update [encounter-banners.json](https://github.com/ae-encounter-sim/ae-encounter-sim.github.io/blob/master/encounter_banners.json) with new banner details
+* Scrape banner rates from official rates page
+    * Update [python/getbanner.py](https://github.com/ae-encounter-sim/ae-encounter-sim.github.io/blob/master/python/getbanner.py) with new banner details and run script to create new file in the [banners](https://github.com/ae-encounter-sim/ae-encounter-sim.github.io/tree/master/banners) folder
+        * Variable values to update in `main` (i.e. `url`, `banner_name`, `rate_up`) can all be found on the official rates page and should match what was added to [encounter-banners.json](https://github.com/ae-encounter-sim/ae-encounter-sim.github.io/blob/master/encounter_banners.json)
+* Edit images for display and add to [images/banners/](https://github.com/ae-encounter-sim/ae-encounter-sim.github.io/tree/master/images/banners) folder
+    * I recommend [ImageMagick](https://imagemagick.org/index.php) for easy processing
+    * Crop banner art:
+        * `magick mogrify -crop 1060x720+60+0 *.png`
+    * Create sprite for banner selector image:
+        * Add `.normal` and `.highlighted` version to a folder, rename `.normal` to `.1normal` to order correctly
+        * `magick convert *.png -append 91000.combo.png`
+* Update CSS for new banner(s)
+    * Add new `a.banner-select.NEWBANNER` using the same format as the others; `NEWBANNER` should be whatever `banner_short_name` was used in [encounter-banners.json](https://github.com/ae-encounter-sim/ae-encounter-sim.github.io/blob/master/encounter_banners.json)
+* Update [index.html](https://github.com/ae-encounter-sim/ae-encounter-sim.github.io/blob/master/index.html) to trigger client updates for cached files
+    * Update version on CSS, `encounter-banners.json`, and `character-images.json` 
+        * Easiest way to do this is find css file version in head then find and replace all with new version
+        * New version can be any alphanumeric combination desired, typically 10 characters but length does not matter
