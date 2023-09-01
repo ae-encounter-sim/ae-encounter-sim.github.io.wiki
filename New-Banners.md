@@ -1,30 +1,32 @@
-## What you'll need
+## First time setup
+
+* Install [ImageMagick](https://imagemagick.org/) (used for image conversion and cropping)
+* Sign up for a free API key at [Tinify](https://tinypng.com/developers) (used to compress the banner image)
+    * Create a new file in the [python](https://github.com/ae-encounter-sim/ae-encounter-sim.github.io/tree/master/python) folder named `apikeys.py`
+    * Add one line to this file: `tinify_api_key = <YOUR_API_KEY>`
+
+## New banner resources needed
 
 * Link to official rates page
     * open the game, Menu > Dreams, then put your phone in airplane mode; click on 'More details here' and you should get an error popup with the link for that particular banner
-* Images from game files
+* Banner images from game files
     * Base path on a rooted emulator: `Root/data/data/games.wfs.anothereden`
     * Banner art path: `/files/contents/2/files/i18n/en/files/ui/lottery/bg`
     * Banner selector images path: `/files/contents/2/files/i18n/en/ui/lottery/lottery_top_cell`
-        * Note: Devs seem to occasionally move these to a different parent folder; if you don't find images at the above path(s), try `files/contents/3/...`, `files/contents/4/...`, etc.
+        * Note: Devs seem to occasionally move these to a different parent folder; if you don't find images at the above path(s), try `files/contents/1/...`, `files/contents/3/...`, `files/contents/4/...`, etc.
+    * We need banner art, `91XXX.png`, and two images used to make the banner selector, `91XXX.normal.png` and `91XXX.highlighted.png`
 
-## Workflow
+## Update process
 
-* Add new encounters to list
-    * Update [encounter-banners.json](https://github.com/ae-encounter-sim/ae-encounter-sim.github.io/blob/master/encounter_banners.json) with new banner details
-* Scrape banner rates from official rates page
-    * Update [python/getbanner.py](https://github.com/ae-encounter-sim/ae-encounter-sim.github.io/blob/master/python/getbanner.py) with new banner details and run script to create new file in the [banners](https://github.com/ae-encounter-sim/ae-encounter-sim.github.io/tree/master/banners) folder
-        * Variable values to update in `main` (i.e. `url`, `banner_name`, `rate_up`) can all be found on the official rates page and should match what was added to [encounter-banners.json](https://github.com/ae-encounter-sim/ae-encounter-sim.github.io/blob/master/encounter_banners.json)
-* Edit images for display and add to [images/banners/](https://github.com/ae-encounter-sim/ae-encounter-sim.github.io/tree/master/images/banners) folder
-    * I recommend [ImageMagick](https://imagemagick.org/index.php) for easy processing
-    * Crop banner art:
-        * `magick mogrify -crop 1060x720+60+0 *.png`
-    * Create sprite for banner selector image:
-        * Add `.normal` and `.highlighted` version to a folder, rename `.normal` to `.1normal` to order correctly
-        * `magick convert *.png -append 91000.combo.png`
-* Update CSS for new banner(s)
-    * Add new `a.banner-select.NEWBANNER` using the same format as the others; `NEWBANNER` should be whatever `banner_short_name` was used in [encounter-banners.json](https://github.com/ae-encounter-sim/ae-encounter-sim.github.io/blob/master/encounter_banners.json)
-* Update [index.html](https://github.com/ae-encounter-sim/ae-encounter-sim.github.io/blob/master/index.html) to trigger client updates for cached files
-    * Update version on CSS, `encounter-banners.json`, and `character-images.json` 
-        * Easiest way to do this is find css file version in head then find and replace all with new version
-        * New version can be any alphanumeric combination desired, typically 10 characters but length does not matter
+* The previous, very manual process has been updated with a single script, [addbanner.py](https://github.com/ae-encounter-sim/ae-encounter-sim.github.io/blob/master/python/addbanner.py).  Example run via command line:
+
+```cmd
+cd python
+python addbanner.py https://api-us.another-eden.games/asset/lottery_notice/view/8fde0f225e62b25f4140ea0b1cfae886?language=en --short_name elseal --img_path C:\Users\Me\AEImages --img_prefix 91047
+```
+
+* Banner URL is required while optional params `--short_name` used for CSS and image naming, `--img_path` for location of banner images to process, and `--img_prefix` to identify which images to associate with the new banner
+* This script runs the following:
+    * Scrapes the URL and grabs banner name, duration, rate up characters, and pull rates, then adds to the list of encounters at [encounter_banners.json](https://github.com/ae-encounter-sim/ae-encounter-sim.github.io/blob/master/encounter_banners.json)
+    * Processes images by converting image types, cropping, copying, renaming, compressing, and creating a sprite for the banner selector
+    * Updates version in [index.html](https://github.com/ae-encounter-sim/ae-encounter-sim.github.io/blob/master/index.html) and adds CSS for new banners in [encounter-sim.css](https://github.com/ae-encounter-sim/ae-encounter-sim.github.io/blob/master/css/encounter-sim.css)
